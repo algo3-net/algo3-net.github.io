@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://algo3.net/sitemap.xml
