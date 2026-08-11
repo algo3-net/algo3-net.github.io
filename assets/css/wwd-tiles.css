@@ -1,0 +1,104 @@
+/* "What we do" service tiles — flip-card focus/hover treatment */
+
+.wwd-grid .elementor-widget-container:has(> .wwd-flip) {
+	background: transparent !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+}
+
+.wwd-flip {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 210px;
+	perspective: 1200px;
+}
+
+.wwd-flip-inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-height: 210px;
+	transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1), box-shadow 0.4s ease;
+	transform-style: preserve-3d;
+	border-radius: 16px;
+	box-shadow: 0 2px 10px rgba(18, 18, 18, 0.06);
+}
+
+.wwd-flip-front,
+.wwd-flip-back {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	box-sizing: border-box;
+	padding: 30px;
+	border-radius: 16px;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	background: var(--e-global-color-d5fbd0b, #FAFAFA);
+	border: 1px solid var(--e-global-color-accent, #E9E9F7);
+	transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.wwd-flip-front h5 {
+	margin: 0;
+}
+
+.wwd-flip-front .elementor-heading-title a {
+	text-decoration: none;
+	color: var(--e-global-color-text, #121212);
+	transition: color 0.3s ease;
+}
+
+.wwd-flip-back {
+	transform: rotateY(180deg);
+	background: var(--e-global-color-primary, #4D52D9);
+	border-color: var(--e-global-color-primary, #4D52D9);
+}
+
+.wwd-flip-desc {
+	margin: 0;
+	color: #fff;
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+/* default-focused tile (first card) — blue focus state, as before */
+.wwd-flip--default .wwd-flip-front {
+	background: var(--e-global-color-primary, #4D52D9);
+	border-color: var(--e-global-color-primary, #4D52D9);
+}
+
+.wwd-flip--default .wwd-flip-front .elementor-heading-title a {
+	color: #fff;
+}
+
+/* hover: lift + flip to reveal the back face */
+.wwd-flip:hover {
+	z-index: 2;
+}
+
+.wwd-flip:hover .wwd-flip-inner {
+	transform: translateY(-6px) rotateY(180deg);
+	box-shadow: 0 16px 32px rgba(77, 82, 217, 0.25);
+}
+
+/* shift focus away from the default tile once another tile is hovered */
+.wwd-grid:has(.wwd-flip:hover) .wwd-flip--default:not(:hover) .wwd-flip-front {
+	background: var(--e-global-color-d5fbd0b, #FAFAFA);
+	border-color: var(--e-global-color-accent, #E9E9F7);
+}
+
+.wwd-grid:has(.wwd-flip:hover) .wwd-flip--default:not(:hover) .wwd-flip-front .elementor-heading-title a {
+	color: var(--e-global-color-text, #121212);
+}
+
+@media (max-width: 767px) {
+	.wwd-flip,
+	.wwd-flip-inner {
+		min-height: 160px;
+	}
+}
