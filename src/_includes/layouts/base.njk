@@ -1,0 +1,4 @@
+{#- Shared page shell: per-page <head> + site header + Markdown content + site footer -#}
+{%- set servicesHref = "index.html" if page.url == "/services/" else rel + "services/index.html" -%}
+{%- include head -%}
+<body class="{{ bodyClass }}">{% include "partials/header.njk" %}{{ content | safe }}{% include "partials/footer.njk" %}

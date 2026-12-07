@@ -1,0 +1,15 @@
+{
+  "name": "algo3.net",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Algo3.net website, built with Eleventy",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "clean": "rm -rf _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}
